@@ -31,6 +31,7 @@ class Command(BaseCommand):
         # Sample Certificates
         samples = [
             {
+                'certificate_id': 'CERT-2026-XLZDFQ',
                 'student_name': 'Aarav Sharma',
                 'student_email': 'aarav.sharma@example.edu',
                 'student_id': 'CS2022014',
@@ -42,6 +43,7 @@ class Command(BaseCommand):
                 'status': 'ACTIVE',
             },
             {
+                'certificate_id': 'CERT-2026-C464AP',
                 'student_name': 'Priya Sundaram',
                 'student_email': 'priya.s@example.edu',
                 'student_id': 'AI2022089',
@@ -53,6 +55,7 @@ class Command(BaseCommand):
                 'status': 'ACTIVE',
             },
             {
+                'certificate_id': 'CERT-2026-YBERQY',
                 'student_name': 'Marcus Vance',
                 'student_email': 'marcus.v@example.edu',
                 'student_id': 'CY2022033',
@@ -64,6 +67,7 @@ class Command(BaseCommand):
                 'status': 'ACTIVE',
             },
             {
+                'certificate_id': 'CERT-2026-A4GC92',
                 'student_name': 'Neha Patel',
                 'student_email': 'neha.patel@example.edu',
                 'student_id': 'EC2022055',
@@ -85,6 +89,7 @@ class Command(BaseCommand):
             if was_created:
                 self.stdout.write(self.style.SUCCESS(f"Created sample certificate: {cert.certificate_id} - {cert.student_name}"))
             else:
+                cert.save()
                 self.stdout.write(f"Sample certificate already exists: {cert.certificate_id}")
 
         self.stdout.write(self.style.SUCCESS("Database seeding completed successfully!"))

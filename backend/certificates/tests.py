@@ -137,3 +137,34 @@ class CertificateSystemTests(TestCase):
         self.assertEqual(self.cert.student_name, "Alex Johnson Jr.")
         self.assertEqual(self.cert.qr_code.name, old_qr_name)
         self.assertEqual(self.cert.verification_url, old_verify_url)
+
+    def test_health_check_endpoint(self):
+        """Test public health check endpoint returns HTTP 200 ok"""
+        url = reverse('health-check')
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['status'], 'ok')
+
+    def test_media_and_download_qr_regenerate_when_file_missing(self):
+        """Test QR PNG is regenerated on demand if deleted from disk"""
+        self.cert.qr_code.storage.delete(self.cert.qr_code.name)
+        self.assertFalse(self.cert.qr_code.storage.exists(self.cert.qr_code.name))
+
+        # Media endpoint should regenerate and serve PNG
+        media_res = self.client.get(self.cert.qr_code.url)
+        try:
+            self.assertEqual(media_res.status_code, status.HTTP_200_OK)
+            self.assertTrue(self.cert.qr_code.storage.exists(self.cert.qr_code.name))
+        finally:
+            media_res.close()
+
+        # Delete again and verify download endpoint also regenerates
+        self.cert.qr_code.storage.delete(self.cert.qr_code.name)
+        download_url = reverse('download-qr', kwargs={'pk_or_id': self.cert.certificate_id})
+        download_res = self.client.get(download_url)
+        try:
+            self.assertEqual(download_res.status_code, status.HTTP_200_OK)
+            self.assertEqual(download_res['Content-Type'], 'image/png')
+            self.assertTrue(self.cert.qr_code.storage.exists(self.cert.qr_code.name))
+        finally:
+            download_res.close()

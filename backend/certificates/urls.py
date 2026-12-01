@@ -9,9 +9,13 @@ from .views import (
     DownloadQRCodeView,
     PublicVerifyCertificateView,
     DashboardStatsView,
+    HealthCheckView,
 )
 
 urlpatterns = [
+    # Health check
+    path('health/', HealthCheckView.as_view(), name='health-check'),
+
     # Public verification
     path('verify/<str:certificate_id>/', PublicVerifyCertificateView.as_view(), name='public-verify'),
 

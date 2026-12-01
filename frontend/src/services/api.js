@@ -3,7 +3,7 @@
  * Centralized fetch handler supporting auth tokens and CORS
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 
 function getAuthHeader() {
   const token = localStorage.getItem('smartcert_token');

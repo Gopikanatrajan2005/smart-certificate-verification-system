@@ -151,7 +151,7 @@ export default function VerifyPage({ onOpenScanner, initialCertId, scanTrigger }
             marginBottom: '1rem',
             lineHeight: 1.15
           }}>
-            Instant & Cryptographic<br />
+            Instant & Database-Verified<br />
             <span style={{
               background: 'linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%)',
               WebkitBackgroundClip: 'text',
@@ -282,7 +282,7 @@ export default function VerifyPage({ onOpenScanner, initialCertId, scanTrigger }
               Verifying Certificate with Academic Registry...
             </h3>
             <p style={{ fontSize: '0.8125rem', color: 'var(--slate-500)' }}>
-              Checking cryptographic integrity and student records
+              Checking database records and certificate validity
             </p>
           </div>
         )}

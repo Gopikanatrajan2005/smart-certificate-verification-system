@@ -37,7 +37,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ fontSize: '0.8125rem', color: 'var(--slate-500)', lineHeight: 1.6 }}>
-              A robust, tamper-proof academic certificate issuance and instant verification system powered by QR cryptography, Django REST framework, and React.
+              A robust, tamper-proof academic certificate issuance and instant verification system powered by QR code verification, Django REST framework, and React.
             </p>
           </div>
 

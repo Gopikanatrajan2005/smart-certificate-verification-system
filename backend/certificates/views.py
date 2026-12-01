@@ -187,7 +187,12 @@ class DownloadQRCodeView(APIView):
         else:
             certificate = get_object_or_404(Certificate, certificate_id__iexact=str(pk_or_id).strip())
 
-        if not certificate.qr_code:
+        qr_missing = (
+            not certificate.qr_code
+            or not certificate.qr_code.name
+            or not certificate.qr_code.storage.exists(certificate.qr_code.name)
+        )
+        if qr_missing:
             certificate.generate_qr_code()
             certificate.save(update_fields=['qr_code', 'verification_url'])
 
@@ -267,3 +272,13 @@ class DashboardStatsView(APIView):
             'total_courses': courses_count,
             'recent_certificates': recent_serializer.data,
         })
+
+
+class HealthCheckView(APIView):
+    """
+    GET: Lightweight public health check endpoint for hosting providers
+    """
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response({'status': 'ok', 'service': 'smart-certificate-verification-api'})
